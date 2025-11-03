@@ -1,0 +1,314 @@
+/* -------------------- */
+/* 0. UTILITIES / GLOBAL */
+/* -------------------- */
+:root {
+    --primary-color: #007BFF; /* Biru terang, bisa diganti */
+    --secondary-color: #1A1A1A; /* Hitam gelap untuk background */
+    --text-color: #F0F0F0; /* Putih terang untuk teks */
+    --light-bg: #2B2B2B; /* Background bagian terang */
+    --padding-section: 80px 5%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #4da5ff; /* Warna hover */
+}
+
+.section-padding {
+    padding: var(--padding-section);
+}
+
+h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+/* -------------------- */
+/* 1. BUTTONS */
+/* -------------------- */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.large-btn {
+    font-size: 1.2em;
+    padding: 15px 35px;
+}
+
+/* -------------------- */
+/* 2. HEADER/NAVBAR */
+/* -------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: rgba(26, 26, 26, 0.95); /* Sedikit transparan */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.navbar .logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.navbar nav a {
+    margin-left: 25px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* -------------------- */
+/* 3. HERO SECTION */
+/* -------------------- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: var(--padding-section);
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+    color: #b0b0b0;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%; /* Bentuk lingkaran */
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.5); /* Efek glow keren */
+}
+
+/* -------------------- */
+/* 4. ABOUT SECTION */
+/* -------------------- */
+.about-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-flex p {
+    max-width: 60%;
+    font-size: 1.1em;
+}
+
+.social-links a {
+    font-size: 2em;
+    margin-left: 20px;
+    color: var(--text-color);
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* -------------------- */
+/* 5. SKILLS SECTION */
+/* -------------------- */
+.bg-light {
+    background-color: var(--light-bg);
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.skill-item {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    transition: transform 0.3s;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* -------------------- */
+/* 6. PORTFOLIO SECTION */
+/* -------------------- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.portfolio-item {
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 123, 255, 0.5);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.portfolio-item h3 {
+    padding: 15px;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.portfolio-item p, .portfolio-item a {
+    padding: 0 15px 15px;
+    display: block;
+}
+
+/* -------------------- */
+/* 7. CONTACT SECTION / FOOTER */
+/* -------------------- */
+.bg-dark {
+    background-color: var(--secondary-color);
+    text-align: center;
+}
+
+footer {
+    padding: 20px 5%;
+    text-align: center;
+    background-color: #111;
+    border-top: 1px solid var(--light-bg);
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* -------------------- */
+/* 8. MEDIA QUERIES (Responsiveness) */
+/* -------------------- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        position: static;
+    }
+
+    .navbar nav {
+        margin-top: 10px;
+    }
+
+    .navbar nav a {
+        margin: 5px 10px;
+        display: inline-block;
+    }
+    
+    .hero-section {
+        flex-direction: column-reverse;
+        text-align: center;
+        min-height: auto;
+        padding-top: 120px;
+    }
+    
+    .hero-content {
+        margin-top: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-image img {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .about-flex {
+        flex-direction: column;
+    }
+
+    .about-flex p {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .social-links {
+        text-align: center;
+    }
+}
